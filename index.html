@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Wealth Control Tower</title>
+  <meta name="description" content="Paisabazaar Wealth — Executive Intelligence & Decision Engine">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">PB</div>
+    <div class="logo-text">Wealth <span>Control Tower</span></div>
+  </div>
+  <div class="header-right">
+    <div class="sync-badge"><div class="sync-dot"></div> <span id="syncStatus">Live</span></div>
+    <div class="date-badge" id="currentDate"></div>
+    <button class="btn-import" onclick="document.getElementById('csvUpload').click()">↑ Import File</button>
+    <button class="btn-import" onclick="openAISettings()" style="background:var(--surface2);color:var(--text);border-color:var(--border)">⚙️ AI Setup</button>
+    <input type="file" id="csvUpload" accept=".pdf,.html,.eml,.txt,.json" style="display:none" onchange="handleFileUpload(event)">
+  </div>
+</header>
+
+<!-- ── TABS ── -->
+<nav class="tabs" id="tabsNav">
+  <div class="tab active" data-tab="command">Command Center</div>
+  <div class="tab" data-tab="funnel">Funnel Intelligence</div>
+  <div class="tab" data-tab="sources">Source Analytics</div>
+  <div class="tab" data-tab="payments">Payments</div>
+  <div class="tab" data-tab="partners">Asset Partners</div>
+  <div class="tab" data-tab="health">Health Monitor</div>
+  <div class="tab" data-tab="automation">Automation</div>
+</nav>
+
+<!-- ── CONTENT ── -->
+<main class="content">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 1: COMMAND CENTER                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel active" id="panel-command">
+
+    <!-- AI Executive Narrative -->
+    <div class="card mb-16" style="border-left:4px solid var(--accent3)">
+      <div class="sec-header">
+        <div class="sec-title" style="color:var(--accent3)">🧠 AI Senior Analyst — Executive Briefing</div>
+        <button class="btn-import" onclick="generateAI_Insights()" id="btnGenerateAI" style="background:var(--accent3);color:#000;border:none">Generate Deep Insights</button>
+      </div>
+      <div class="narrative-text" id="aiInsightsText" style="min-height:80px">
+        Upload data and click "Generate Deep Insights" to have the AI analyze the funnel, identify root causes, and propose strategic actions.
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alertsContainer"></div>
+
+    <!-- KPIs -->
+    <div class="g6" id="kpiStrip"></div>
+
+    <!-- Business Impact -->
+    <div class="impact-banner" id="impactBanner" style="display:none">
+      <div class="impact-label">📉 Business Impact Estimation</div>
+      <div class="impact-text" id="impactText"></div>
+    </div>
+
+    <!-- Expected vs Actual -->
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Expected vs Actual (Today) <span class="badge">rolling 7d baseline</span></div>
+        <div id="evaContainer"></div>
+      </div>
+      <!-- Watchlist -->
+      <div class="card">
+        <div class="card-title">🔍 Watchlist</div>
+        <div id="watchlistContainer"></div>
+      </div>
+    </div>
+
+    <!-- AI PM Recommendations -->
+    <div class="card mb-16">
+      <div class="card-title">💡 PM Recommendations</div>
+      <div id="recsContainer"></div>
+    </div>
+
+    <!-- Overview Charts -->
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Daily Gross Leads & KYC Completions</div>
+        <div class="chart-box"><canvas id="chartLeads"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Daily Payment Volume (₹)</div>
+        <div class="chart-box"><canvas id="chartPayments"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Funnel Summary Table -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-title">KYC Funnel — Weekly Summary</div>
+        <div class="mono text-xs text-muted" id="funnelDateRange"></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead>
+            <tr><th>Stage</th><th>Total</th><th>Funnel CVR</th><th>Step CVR</th><th>Drop %</th><th>Status</th></tr>
+          </thead>
+          <tbody id="funnelSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 2: FUNNEL INTELLIGENCE                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-funnel">
+    <div class="card mb-16">
+      <div class="sec-header">
+        <div class="sec-title">Funnel Visualization</div>
+        <div class="period-sel">
+          <button class="period-btn active" onclick="setFunnelPeriod('week',this)">Week</button>
+          <button class="period-btn" onclick="setFunnelPeriod('yesterday',this)">Yesterday</button>
+          <button class="period-btn" onclick="setFunnelPeriod('today',this)">Today</button>
+        </div>
+      </div>
+      <div id="funnelVisual"></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Step Conversion Rate (%)</div>
+        <div class="chart-box-tall"><canvas id="chartConversion"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Drop-off by Stage (%)</div>
+        <div class="chart-box-tall"><canvas id="chartDropoff"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Why Layer -->
+    <div class="card">
+      <div class="card-title">🔎 Why Analysis — Correlation Heuristics</div>
+      <div id="whyContainer"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 3: SOURCE ANALYTICS                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-sources">
+    <div class="g-2-1">
+      <div class="card">
+        <div class="card-title">Source Contribution & Quality</div>
+        <div style="overflow-x:auto">
+          <table class="tbl" id="sourceTable">
+            <thead>
+              <tr><th>Source</th><th>Leads</th><th>Share</th><th>Email Verified</th><th>CVR</th><th>UCC Done</th><th>E2E CVR</th><th>Quality</th></tr>
+            </thead>
+            <tbody id="sourceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Traffic Share</div>
+        <div class="chart-box-tall"><canvas id="chartSourcePie"></canvas></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Source Conversion Comparison</div>
+        <div class="chart-box-tall"><canvas id="chartSourceConv"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Source Insights</div>
+        <div id="sourceInsights"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 4: PAYMENTS                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-payments">
+    <div class="g4" id="paymentKpis"></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Daily Payment Amount (₹)</div>
+        <div class="chart-box-tall"><canvas id="chartPayDetail"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">First Payments vs Total Payments</div>
+        <div class="chart-box-tall"><canvas id="chartPayCounts"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">DoD / WoW Trends</div>
+      <div class="sec-header">
+        <div></div>
+        <div class="period-sel">
+          <button class="period-btn active" onclick="setTrendMode('dod',this)">DoD</button>
+          <button class="period-btn" onclick="setTrendMode('wow',this)">WoW</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl" id="trendTable">
+          <thead id="trendHead"></thead>
+          <tbody id="trendBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 5: ASSET PARTNERS                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-partners">
+    <div class="g-2-1">
+      <div class="card">
+        <div class="card-title">Partner Performance Ranking</div>
+        <div style="overflow-x:auto">
+          <table class="tbl">
+            <thead>
+              <tr><th>Partner</th><th>MTD Volume (₹)</th><th>Share</th><th>Today (₹)</th><th>DoD</th><th>Risk</th></tr>
+            </thead>
+            <tbody id="partnerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Revenue Concentration</div>
+        <div class="chart-box-tall"><canvas id="chartPartnerPie"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Daily Partner Trend</div>
+      <div class="chart-box"><canvas id="chartPartnerTrend"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 6: HEALTH MONITOR                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-health">
+    <div class="g3">
+      <div class="card text-center">
+        <div class="card-title" style="justify-content:center">Overall Health</div>
+        <div class="health-score">
+          <div class="health-number" id="healthScoreNum">—</div>
+          <div class="health-label" id="healthScoreLabel">Computing…</div>
+        </div>
+        <div class="mono text-xs text-muted" style="margin-top:8px">
+          30% Funnel · 25% Payment · 20% Pay CVR · 15% Source · 10% Anomaly
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Dimension Scores</div>
+        <div id="healthDimensions"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Health Radar</div>
+        <div class="chart-box"><canvas id="chartHealthRadar"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔍 Active Watchlist</div>
+      <div id="healthWatchlist"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PANEL 7: AUTOMATION CENTER                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="panel" id="panel-automation">
+    <div style="max-width:900px">
+
+      <div class="alert alert-success mb-16">
+        <span class="alert-icon">🔒</span>
+        <div class="alert-body">
+          <div class="alert-title">Persistent Browser Storage</div>
+          Your data is processed and securely cached in your own browser's Local Storage. Upload a PDF or HTML "INB Summary" email to instantly update the charts. The data will permanently stay until you upload a newer file.
+        </div>
+      </div>
+
+      <div class="g2 mb-16">
+        <div class="card">
+          <div class="card-title">Storage Status</div>
+          <div id="syncStatusPanel"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Data Quality</div>
+          <div id="dataQualityPanel"></div>
+        </div>
+      </div>
+
+      <div class="card mb-16">
+        <div class="card-title">How to Update Data</div>
+        <p class="text-sm text-muted" style="line-height:1.7;margin-bottom:12px">
+          <strong>1. Export the Data:</strong> Export the "INB Summary" email as a PDF (Print > Save as PDF) or download it as an HTML/EML file.<br><br>
+          <strong>2. Import it:</strong> Click the <strong>"↑ Import File"</strong> button at the top right of this dashboard and select the file.<br><br>
+          <strong>3. Automatic Caching:</strong> The dashboard extracts the text using PDF.js locally and saves the results in your browser's persistent cache.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── DRILLDOWN MODAL ── -->
+<div class="modal-overlay" id="drilldownModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="drilldownTitle">Stage Drilldown</div>
+      <button class="modal-close" onclick="closeDrilldown()">✕</button>
+    </div>
+    <div id="drilldownContent"></div>
+  </div>
+</div>
+
+<!-- ── AI SETTINGS MODAL ── -->
+<div class="modal-overlay" id="aiSettingsModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <div class="modal-title">Open-Source AI Setup</div>
+      <button class="modal-close" onclick="closeAISettings()">✕</button>
+    </div>
+    <div style="padding:16px 0">
+      <p class="text-sm text-muted" style="line-height:1.6;margin-bottom:16px">
+        We use <strong>Hugging Face's Free Serverless API</strong> to run open-source models (like Meta's Llama 3) directly from this dashboard. It is 100% free. Keep your token private.
+      </p>
+      
+      <label style="display:block;margin-bottom:8px;font-size:12px;color:var(--text2)">Hugging Face Access Token</label>
+      <input type="password" id="hfTokenInput" placeholder="hf_xxxxxxxxxxxxxxxxxxx" style="width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);color:white;border-radius:6px;margin-bottom:16px;font-family:monospace">
+      
+      <label style="display:block;margin-bottom:8px;font-size:12px;color:var(--text2)">Open-Source Model</label>
+      <select id="hfModelInput" style="width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);color:white;border-radius:6px;margin-bottom:24px">
+        <option value="meta-llama/Meta-Llama-3-8B-Instruct">Meta Llama 3 (8B Instruct)</option>
+        <option value="mistralai/Mistral-7B-Instruct-v0.3">Mistral 7B Instruct v0.3</option>
+        <option value="HuggingFaceH4/zephyr-7b-beta">Zephyr 7B Beta</option>
+      </select>
+      
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn-import" onclick="saveAISettings()">Save Settings</button>
+      </div>
+      <div class="text-xs text-muted" style="margin-top:16px;text-align:center">
+        Don't have a token? <a href="https://huggingface.co/settings/tokens" target="_blank" style="color:var(--accent)">Get one here for free.</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

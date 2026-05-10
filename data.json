@@ -1,0 +1,97 @@
+{
+  "daily_funnel": [
+    {
+      "date": "2026-05-01",
+      "ingested_at": "2026-05-10T11:59:01.227Z",
+      "gross_lead": 2407,
+      "lead_created_pb": 0,
+      "selection": 0,
+      "email_verified": 0,
+      "redirected_to_grip": 0,
+      "pan_verified": 0,
+      "address_verified": 0,
+      "bank_account_added": 0,
+      "selfie_capture": 0,
+      "signature_done": 0,
+      "aof_done": 0,
+      "demat_account_added": 0,
+      "ucc_verified": 34,
+      "first_payment": 0,
+      "first_payment_amount": 0,
+      "unique_paying_cus": 0,
+      "total_payment": 0,
+      "total_payment_amount": 5436160
+    },
+    {
+      "date": "2026-05-02",
+      "ingested_at": "2026-05-10T11:59:01.233Z",
+      "gross_lead": 2216,
+      "lead_created_pb": 0,
+      "selection": 0,
+      "email_verified": 0,
+      "redirected_to_grip": 0,
+      "pan_verified": 0,
+      "address_verified": 0,
+      "bank_account_added": 0,
+      "selfie_capture": 0,
+      "signature_done": 0,
+      "aof_done": 0,
+      "demat_account_added": 0,
+      "ucc_verified": 39,
+      "first_payment": 0,
+      "first_payment_amount": 0,
+      "unique_paying_cus": 0,
+      "total_payment": 0,
+      "total_payment_amount": 2773279
+    }
+  ],
+  "mtd_by_source": [],
+  "today_by_source": [
+    {
+      "date": "2026-05-02",
+      "period": "today",
+      "metric": "Gross_lead",
+      "ingested_at": "2026-05-10T11:59:01.233Z",
+      "appbureau": 3200,
+      "webhomepage": 2400
+    },
+    {
+      "date": "2026-05-02",
+      "period": "today",
+      "metric": "UCC_VERIFIED",
+      "ingested_at": "2026-05-10T11:59:01.233Z",
+      "appbureau": 48,
+      "webhomepage": 38
+    }
+  ],
+  "dod_comparison": [],
+  "mtd_assets": [
+    {
+      "partner": "Lendingkart",
+      "date": "2026-05-01",
+      "amount": 15000,
+      "ingested_at": "2026-05-10T11:59:01.233Z"
+    },
+    {
+      "partner": "Lendingkart",
+      "date": "2026-05-02",
+      "amount": 20000,
+      "ingested_at": "2026-05-10T11:59:01.233Z"
+    },
+    {
+      "partner": "Paisalo",
+      "date": "2026-05-01",
+      "amount": 5000,
+      "ingested_at": "2026-05-10T11:59:01.233Z"
+    },
+    {
+      "partner": "Paisalo",
+      "date": "2026-05-02",
+      "amount": 6000,
+      "ingested_at": "2026-05-10T11:59:01.233Z"
+    }
+  ],
+  "today_assets": [],
+  "last_updated": "2026-05-10T11:59:01.233Z",
+  "status": "ok"
+}
