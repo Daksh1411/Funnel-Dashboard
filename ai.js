@@ -13,7 +13,7 @@ export function saveAISettings() {
   alert('AI Settings Saved Successfully!');
 }
 
-async export function generateAI_Insights() {
+export async function generateAI_Insights() {
   const token = localStorage.getItem('hf_token');
   const model = localStorage.getItem('hf_model') || 'meta-llama/Meta-Llama-3-8B-Instruct';
   

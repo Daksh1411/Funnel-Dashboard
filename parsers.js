@@ -1,7 +1,7 @@
 import { initPanel } from './app.js';
 
 // ── FILE UPLOAD & PARSING ──
-async export function handleFileUpload(event) {
+export async function handleFileUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
   
@@ -85,7 +85,7 @@ export function saveToLocalStorage(data) {
   } catch(e) { console.warn('LocalStorage save failed', e); }
 }
 
-async export function extractPdfText(file) {
+export async function extractPdfText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = async function() {
