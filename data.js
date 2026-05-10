@@ -2,12 +2,12 @@
 // PB Wealth Control Tower — Data Layer
 // ══════════════════════════════════════════════════
 
-const DATA_URL = 'data.json'; // Local JSON stream
+var DATA_URL = 'data.json'; // Local JSON stream
 
-const DAYS = ['May 1','May 2','May 3','May 4','May 5','May 6','May 7'];
-const DATES = ['2026-05-01','2026-05-02','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-05-07'];
+var DAYS = ['May 1','May 2','May 3','May 4','May 5','May 6','May 7'];
+var DATES = ['2026-05-01','2026-05-02','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-05-07'];
 
-const D = {
+var D = {
   gross_lead:           [2407, 2216, 2232, 1915, 2283, 2225, 1256],
   lead_created_pb:      [1792, 1554, 1607, 1375, 1688, 1595, 851],
   selection:            [1024, 1131, 1195, 949,  1172, 1163, 749],
@@ -29,7 +29,7 @@ const D = {
 };
 
 // Source breakdown (MTD)
-const SOURCES = {
+var SOURCES = {
   names: ['App Bureau','App Homepage','SEO FD','Web Homepage','Web Bureau','PN Campaign','YouTube','Others'],
   gross_lead:     [3200, 4100, 1800, 2400, 1200, 800, 534, 500],
   email_verified: [520,  680,  310,  420,  180,  120, 80,  91],
@@ -37,14 +37,14 @@ const SOURCES = {
 };
 
 // Asset partners
-const PARTNERS = {
+var PARTNERS = {
   names: ['Lendingkart','Keertana','Paisalo','Akme','STL','UNIFINZ','Others'],
   mtd_amount: [16200000, 8400000, 5600000, 3200000, 2100000, 1800000, 1570000],
   today_amount: [2800000, 1200000, 900000, 500000, 340000, 210000, 247728],
   yesterday_amount: [2400000, 1100000, 850000, 480000, 380000, 250000, 180000],
 };
 
-const STAGES = [
+var STAGES = [
   { key: 'gross_lead',         label: 'Gross Lead',          color: '#34d399' },
   { key: 'lead_created_pb',    label: 'Lead Created PB',     color: '#2dd4bf' },
   { key: 'selection',          label: 'Selection',           color: '#38bdf8' },
@@ -61,7 +61,7 @@ const STAGES = [
 ];
 
 // Ownership map
-const OWNERSHIP = {
+var OWNERSHIP = {
   gross_lead:         { owner: 'Growth Team',   action: 'Check campaign traffic & spend' },
   lead_created_pb:    { owner: 'Growth Team',   action: 'Verify PB redirect flows' },
   selection:          { owner: 'Product Team',   action: 'Review selection UX drop-off' },
@@ -90,7 +90,7 @@ function lastVal(k) { return D[k][D[k].length-1]; }
 function prevVal(k) { return D[k].length > 1 ? D[k][D[k].length-2] : D[k][0]; }
 
 // Chart theme
-const CHART_OPTS = {
+var CHART_OPTS = {
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
